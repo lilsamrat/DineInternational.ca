@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dine International Shipping - Mon Espace Client</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Css/style.css">
+</head>
+<body data-page="client-dashboard">
+    <script>
+        // Vérifier si le client est connecté
+        const currentClientId = localStorage.getItem('currentClientId');
+        if (!currentClientId) {
+            window.location.href = 'client-login.html';
+        }
+        // Vérifier si le client doit changer son mot de passe
+        const mustChangePassword = localStorage.getItem('mustChangePassword');
+        if (mustChangePassword === 'true') {
+            window.location.href = 'change-password.html';
+        }
+    </script>
+    
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="Images/logo.png" alt="Dine International Shipping Logo" id="logo">
+                <span class="logo-text">Dine International Shipping</span>
+            </div>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="index.html" id="nav-accueil">Accueil</a></li>
+                    <li><a href="client-dashboard.html" id="nav-client" class="active">Mon Espace</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switcher">
+                <select class="lang-select" id="lang-select">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="client-dashboard-container">
+        <div class="dashboard-header">
+            <h1 id="dashboard-welcome">Bienvenue dans votre espace client</h1>
+            <p id="dashboard-subtitle">Gérez et suivez vos colis en temps réel</p>
+        </div>
+
+        <!-- Navigation des destinations dans l'espace client -->
+        <div class="dashboard-nav-section">
+            <h2 id="dashboard-destinations-title">Nos destinations</h2>
+            <div class="destinations-grid">
+                <a href="conakry.html" class="destination-card">
+                    <div class="destination-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Conakry</h3>
+                    <p id="departure-conakry">Départ depuis Conakry</p>
+                </a>
+                <a href="montreal.html" class="destination-card">
+                    <div class="destination-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Montréal</h3>
+                    <p id="departure-montreal">Départ depuis Montréal</p>
+                </a>
+                <a href="newyork.html" class="destination-card">
+                    <div class="destination-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>New York</h3>
+                    <p id="departure-newyork">Départ depuis New York</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Recherche de colis par numéro de suivi -->
+        <div class="tracking-search-section">
+            <h2 id="track-package-title">Suivre un colis</h2>
+            <div class="tracking-search-box">
+                <input type="text" id="tracking-number-input" placeholder="Entrez le numéro de suivi" class="tracking-input">
+                <button class="btn-primary" id="search-tracking-btn">
+                    <i class="fas fa-search"></i> <span id="search-btn-text">Rechercher</span>
+                </button>
+            </div>
+            <div id="tracking-result" class="tracking-result"></div>
+        </div>
+
+        <!-- Liste des colis du client -->
+        <div class="packages-section">
+            <h2 id="my-packages-title">Mes colis</h2>
+            <div id="packages-list" class="packages-list">
+                <!-- Les colis seront chargés par JavaScript -->
+            </div>
+            <div id="no-packages-message" class="no-packages-message" style="display: none;">
+                <i class="fas fa-box-open"></i>
+                <p id="no-packages-text">Vous n'avez aucun colis pour le moment.</p>
+            </div>
+        </div>
+
+        <!-- Informations du client -->
+        <div class="client-info-section">
+            <h2 id="my-info-title">Mes informations</h2>
+            <div id="client-info" class="client-info-card">
+                <!-- Les informations seront chargées par JavaScript -->
+            </div>
+            
+            <!-- Section unique pour modifier les informations et le mot de passe -->
+            <div class="account-settings-section" style="margin-top: 30px; padding: 20px; background: var(--white); border-radius: 8px; box-shadow: var(--shadow);">
+                <h3 id="account-settings-section-title" style="margin-bottom: 20px; color: var(--primary-color);">
+                    <i class="fas fa-cog"></i> <span id="account-settings-section-title-text">Gérer mon compte</span>
+                </h3>
+                <button class="btn" id="show-account-settings-btn" style="background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">
+                    <i class="fas fa-edit"></i> <span id="show-account-settings-btn-text">Gérer mon compte</span>
+                </button>
+                
+                <div id="account-settings-form-container" style="display: none; margin-top: 20px;">
+                    <!-- Onglets internes -->
+                    <div class="settings-tabs" style="display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #e0e0e0;">
+                        <button class="settings-tab-btn active" data-tab="info" id="tab-info-btn" style="padding: 10px 20px; background: none; border: none; border-bottom: 3px solid #1a5490; color: #1a5490; cursor: pointer; font-weight: 500; transition: all 0.3s ease;">
+                            <i class="fas fa-user-edit"></i> <span id="tab-info-text">Mes informations</span>
+                        </button>
+                        <button class="settings-tab-btn" data-tab="password" id="tab-password-btn" style="padding: 10px 20px; background: none; border: none; border-bottom: 3px solid transparent; color: #666; cursor: pointer; transition: all 0.3s ease;">
+                            <i class="fas fa-key"></i> <span id="tab-password-text">Mot de passe</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Contenu onglet Informations -->
+                    <div class="settings-tab-content active" id="settings-tab-info" style="display: block;">
+                        <form id="edit-client-info-form">
+                            <!-- Informations non modifiables -->
+                            <div class="form-group" style="margin-bottom: 20px;">
+                                <label style="font-weight: bold; color: var(--text-color); display: block; margin-bottom: 8px;" id="non-editable-label">Informations non modifiables</label>
+                                <div style="background: var(--bg-light); padding: 15px; border-radius: 4px; border: 1px solid var(--border-color);">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="color: var(--text-light); font-size: 0.9em;" id="name-readonly-label">Nom complet:</label>
+                                        <div id="client-name-display" style="font-weight: 500; color: var(--text-color); margin-top: 5px;"></div>
+                                    </div>
+                                    <div>
+                                        <label style="color: var(--text-light); font-size: 0.9em;" id="birthdate-readonly-label">Date de naissance:</label>
+                                        <div id="client-birthdate-display" style="font-weight: 500; color: var(--text-color); margin-top: 5px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Informations modifiables -->
+                            <div class="form-group">
+                                <label for="edit-email" id="edit-email-label">Email</label>
+                                <input type="email" id="edit-email" name="email" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-phone" id="edit-phone-label">Téléphone</label>
+                                <input type="tel" id="edit-phone" name="phone" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-address" id="edit-address-label">Adresse</label>
+                                <textarea id="edit-address" name="address" rows="3" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; resize: vertical;"></textarea>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button type="submit" class="btn btn-primary" id="save-info-btn" style="flex: 1;">
+                                    <i class="fas fa-save"></i> <span id="save-info-btn-text">Enregistrer</span>
+                                </button>
+                                <button type="button" class="btn" id="cancel-account-settings-btn" style="background: var(--text-light); color: white;">
+                                    <span id="cancel-account-settings-btn-text">Annuler</span>
+                                </button>
+                            </div>
+                            <div class="error-message" id="edit-info-error-message" style="display: none; margin-top: 15px;"></div>
+                            <div class="success-message" id="edit-info-success-message" style="display: none; margin-top: 15px;"></div>
+                        </form>
+                    </div>
+                    
+                    <!-- Contenu onglet Mot de passe -->
+                    <div class="settings-tab-content" id="settings-tab-password" style="display: none;">
+                        <form id="dashboard-change-password-form">
+                            <div class="form-group">
+                                <label for="current-password" id="current-password-label">Mot de passe actuel</label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" id="current-password" name="currentPassword" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;">
+                                    <i class="fas fa-eye toggle-password" data-target="current-password"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password-dashboard" id="new-password-dashboard-label">Nouveau mot de passe</label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" id="new-password-dashboard" name="newPassword" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;">
+                                    <i class="fas fa-eye toggle-password" data-target="new-password-dashboard"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-new-password-dashboard" id="confirm-new-password-dashboard-label">Confirmer le nouveau mot de passe</label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" id="confirm-new-password-dashboard" name="confirmNewPassword" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;">
+                                    <i class="fas fa-eye toggle-password" data-target="confirm-new-password-dashboard"></i>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button type="submit" class="btn btn-primary" id="dashboard-change-password-submit-btn" style="flex: 1;">
+                                    <i class="fas fa-save"></i> <span id="dashboard-change-password-submit-btn-text">Enregistrer</span>
+                                </button>
+                                <button type="button" class="btn" id="cancel-account-settings-btn-password" style="background: var(--text-light); color: white;">
+                                    <span id="cancel-account-settings-btn-password-text">Annuler</span>
+                                </button>
+                            </div>
+                            <div class="error-message" id="dashboard-change-password-error-message" style="display: none; margin-top: 15px;"></div>
+                            <div class="success-message" id="dashboard-change-password-success-message" style="display: none; margin-top: 15px;"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="logout-btn" id="client-logout-btn" style="margin-top: 20px;">Déconnexion</button>
+        </div>
+    </main>
+
+    <footer>
+        <p id="footer-copyright">© 2026 Dine International Shipping. Tous droits réservés.</p>
+    </footer>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,37 @@
+INSTRUCTIONS POUR L'ADMINISTRATEUR
+===================================
+
+CONNEXION ADMIN
+---------------
+- Identifiant par défaut : admin
+- Mot de passe par défaut : admin123
+
+Pour modifier ces identifiants, ouvrez le fichier JS/script.js et modifiez les valeurs dans la section ADMIN_CREDENTIALS.
+
+ACCÈS À LA PAGE ADMIN
+---------------------
+1. Cliquez sur le lien "Admin" dans le menu de navigation
+2. Entrez votre identifiant et mot de passe
+3. Cliquez sur "Se connecter"
+
+MODIFICATION DES DATES DE DÉPART
+---------------------------------
+1. Une fois connecté, vous accédez au tableau de gestion
+2. Modifiez les dates directement dans les champs du tableau
+3. Cliquez sur "Enregistrer" pour sauvegarder les modifications
+4. Les dates seront automatiquement mises à jour sur toutes les pages publiques
+
+VILLES ET DESTINATIONS
+----------------------
+- Conakry → Montréal
+- Conakry → New York
+- Montréal → Conakry
+- New York → Conakry
+
+IMPORTANT
+---------
+- Les modifications sont sauvegardées dans le navigateur (localStorage)
+- Pour que les modifications soient visibles sur tous les appareils, vous devrez peut-être utiliser un système de base de données (à implémenter plus tard si nécessaire)
+- Les utilisateurs publics peuvent visiter le site sans se connecter
+- Seul l'administrateur peut modifier les dates de départ
+

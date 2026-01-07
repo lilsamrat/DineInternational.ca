@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dine International Shipping - Départ depuis Montréal vers Conakry">
+    <title>Dine International Shipping - Montréal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Css/style.css">
+</head>
+<body data-page="montreal">
+    <!-- Header avec navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="Images/logo.png" alt="Dine International Shipping Logo" id="logo">
+                <span class="logo-text">Dine International Shipping</span>
+            </div>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="index.html" id="nav-accueil">Accueil</a></li>
+                    <li><a href="client-dashboard.html" id="nav-client">Mon Espace</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switcher">
+                <select class="lang-select" id="lang-select">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main>
+        <script>
+            // Vérifier si l'utilisateur est connecté
+            const currentClientId = localStorage.getItem('currentClientId');
+            if (!currentClientId) {
+                window.location.href = 'client-login.html';
+            }
+        </script>
+        <section class="content-section">
+            <!-- En-tête avec icône de ville -->
+            <div class="city-header">                
+                <div>
+                    <h2 id="city-departure-title">
+						<span id="departure-from-montreal">Départ depuis Montréal</span>
+                        <i class="fas fa-map-marker-alt" style="color: #ff6b35; margin-right: 10px; font-size: 1.2em;"></i>                       
+                    </h2>
+                </div>
+				<img src="Images/montreal-icon.png" alt="Montréal" class="city-icon" onerror="this.style.display='none'">
+            </div>
+            
+            <!-- Image publicitaire -->
+            <img src="Images/montreal-promo.jpg" alt="Montréal Promotion" class="city-promo-image" onerror="this.style.display='none'">
+            
+            <!-- Dates de départ -->
+            <div class="departure-dates">
+                <h3 id="departure-dates-title">Dates de départ des colis</h3>
+                <p><strong>Vers Conakry :</strong> <span id="date-conakry">Aucune date disponible</span></p>
+            </div>
+
+            <!-- Tarifs -->
+            <h3 id="pricing-title">Tarifs de transport</h3>
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Type de colis</th>
+                        <th>Vers Conakry</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong id="normal-package-label">Colis normal</strong></span></td>
+                        <td id="price-normal-conakry">$25/kg</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong id="electronic-device-label">Appareil électronique</strong> <span id="per-piece">(par pièce)</span><br>
+                            <select class="device-select" id="device-select-conakry-mtl" onchange="updateDevicePrice('conakry-mtl', this.value)">
+                                <option value="">-- Sélectionner --</option>
+                                <option value="iphone-15-16-17">iPhone 15/16/17</option>
+                                <option value="iphone-other">Autre iPhone</option>
+                                <option value="samsung">Samsung</option>
+                                <option value="android">Android</option>
+                                <option value="windows-pc">Ordinateur Windows</option>
+                                <option value="macbook">MacBook</option>
+                            </select>
+                            <span class="device-price" id="price-conakry-mtl"></span>
+                        </td>
+                        <td>
+                            <span class="device-price-display" id="price-display-conakry-mtl"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong id="documents-label">Documents</strong> <span id="per-type">(selon le type de document)</span></td>
+                        <td id="price-docs-conakry">#</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Conditions de paiement -->
+            <div class="payment-conditions">
+                <h3 id="payment-title">Conditions de paiement</h3>
+                <p id="payment-text">Tous les colis doivent être payés avant le départ dans la ville de départ. Moyens de paiement acceptés : cash, Orange Money, virement Interac, virement Gel.</p>
+            </div>
+
+            <!-- Adresse et contacts -->
+            <h3 id="contact-title">Adresse et contacts</h3>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div>
+                        <strong id="address-label">Adresse :</strong><br>
+                        <div class="address-navigation">
+                            <a href="#" class="address-link" id="address-link-montreal" onclick="toggleNavigation(event, 'montreal')">
+                                <span id="address-text-montreal">6790 Rue d'Aviala, Montréal, QC H1T 1J4</span>
+                                <i class="fas fa-map-marker-alt"></i>
+                            </a>
+                            <div class="navigation-dropdown" id="nav-dropdown-montreal">
+                                <a href="#" class="navigation-option google-maps" onclick="openNavigation(event, 'google', 'montreal')">
+                                    <i class="fab fa-google"></i>
+                                    <span>Google Maps</span>
+                                </a>
+                                <a href="#" class="navigation-option waze" onclick="openNavigation(event, 'waze', 'montreal')">
+                                    <i class="fab fa-waze"></i>
+                                    <span>Waze</span>
+                                </a>
+                                <a href="#" class="navigation-option apple-maps" onclick="openNavigation(event, 'apple', 'montreal')">
+                                    <i class="fas fa-map"></i>
+                                    <span>Plans (Apple Maps)</span>
+                                </a>
+                            </div>
+                        </div>
+                        <br><br>
+                        <strong>Téléphone/WhatsApp :</strong><br>
+                        <a href="tel:+15145573582">+1 514-557-3582</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Réseaux sociaux avec icônes cliquables -->
+            <div class="social-icons">
+                <a href="tel:+15145573582" class="social-icon phone" aria-label="Téléphone/WhatsApp" title="Téléphone/WhatsApp">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="mailto:lilsamrat12@gmail.com" class="social-icon email" aria-label="Email" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://www.facebook.com/moodma.rtc.samrat" target="_blank" class="social-icon facebook" aria-label="Facebook" title="Facebook">
+                    <i class="fab fa-facebook"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p id="footer-copyright">©Dine International Shipping. Tous droits réservés 2025</p>
+    </footer>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>
+

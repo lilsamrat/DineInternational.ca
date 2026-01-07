@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dine International Shipping - Transport de colis entre la Guinée, le Canada et les États-Unis">
+    <title>Dine International Shipping - Accueil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Css/style.css">
+</head>
+<body data-page="accueil">
+    <!-- Header avec navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="Images/logo.png" alt="Dine International Shipping Logo" id="logo">
+                <span class="logo-text">Dine International Shipping</span>
+            </div>
+            <nav>
+                <ul id="main-nav">
+                    <li><a href="index.html" id="nav-accueil">Accueil</a></li>
+                    <li><a href="client-dashboard.html" id="nav-client" style="display: none;">Mon Espace</a></li>
+                    <li><a href="client-login.html" id="nav-login">Connexion</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switcher">
+                <select class="lang-select" id="lang-select">
+                    <option value="fr">FR</option>
+                    <option value="en">EN</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main>
+        <section class="hero-section">
+            <img src="Images/logo1.png" alt="Dine International Shipping Logo">
+            <h1 id="welcome-title">Bienvenue chez Dine International Shipping</h1>
+            <p id="welcome-text">Bienvenue chez Dine International Shipping, votre partenaire de confiance pour le transport sécurisé et rapide de colis entre la Guinée, le Canada et les États-Unis.
+			Nous assurons l'envoi de vos colis personnels, documents et appareils électroniques avec sérieux, transparence et ponctualité.</p>
+        </section>
+
+        <!-- Système d'onglets pour Destinations et À propos -->
+        <section class="content-section">
+            <div class="home-tabs">
+                <button class="home-tab-btn active" data-tab="destinations" id="tab-destinations">
+                    <i class="fas fa-map-marker-alt"></i> <span id="tab-destinations-text">Nos destinations</span>
+                </button>
+                <button class="home-tab-btn" data-tab="about" id="tab-about">
+                    <i class="fas fa-info-circle"></i> <span id="tab-about-text">À propos</span>
+                </button>
+            </div>
+
+            <!-- Onglet Destinations -->
+            <div class="home-tab-content active" id="tab-content-destinations">
+                <h2 id="destinations-title">Nos destinations</h2>
+                <p id="destinations-intro">Dine International Shipping assure le transport de colis entre :</p>
+                <ul style="margin: 20px 0; padding-left: 30px; line-height: 2;" id="destinations-list">
+                    <li>Conakry ↔ Montréal</li>
+                    <li>Conakry ↔ New York</li>
+                </ul>
+                <p id="destinations-conclusion">Nous offrons un service fiable et sécurisé pour tous vos besoins d'expédition internationale.</p>
+            </div>
+
+            <!-- Onglet À propos -->
+            <div class="home-tab-content" id="tab-content-about">
+                <img src="Images/fondateur.jpg" alt="Fondateur" id="founder-photo" onerror="this.style.display='none'">
+                <h2 id="about-title">À propos de Dine International Shipping</h2>
+                <p id="about-text">Dine International Shipping est une agence spécialisée dans le transport international de colis, créée pour faciliter les échanges entre la Guinée, le Canada et les États-Unis avec un service fiable, rapide et sécurisé.</p>
+                
+                <!-- Section Pourquoi nous choisir -->
+                <div class="why-choose-us" style="margin-top: 40px;">
+                    <h3 id="why-choose-title">Pourquoi nous choisir</h3>
+                    <ul id="why-choose-list">
+                        <li>Service rapide et fiable entre la Guinée, le Canada et les États-Unis</li>
+                        <li>Transparence totale sur les tarifs et les délais</li>
+                        <li>Sécurité garantie pour tous vos colis et documents</li>
+                        <li>Suivi personnalisé de chaque envoi</li>
+                        <li>Équipe professionnelle et expérimentée</li>
+                        <li>Moyens de paiement flexibles (cash, Orange Money, virements)</li>
+                    </ul>
+                </div>
+
+                <!-- Section Témoignages -->
+                <div class="testimonials" style="margin-top: 40px;">
+                    <h3 id="testimonials-title">Témoignages clients</h3>
+                    <div class="testimonial">
+                        <p class="testimonial-text" id="testimonial-1-text">"Service excellent ! Mes colis sont toujours livrés à temps et en parfait état. Je recommande vivement Dine International Shipping."</p>
+                        <p class="testimonial-author" id="testimonial-1-author">- Client satisfait, Montréal</p>
+                    </div>
+                    <div class="testimonial">
+                        <p class="testimonial-text" id="testimonial-2-text">"Très professionnel et sérieux. J'ai confiance en cette agence pour tous mes envois vers la Guinée."</p>
+                        <p class="testimonial-author" id="testimonial-2-author">- Client régulier, New York</p>
+                    </div>
+                    <div class="testimonial">
+                        <p class="testimonial-text" id="testimonial-3-text">"Rapide, sécurisé et transparent. Exactement ce que je cherchais pour envoyer mes documents importants."</p>
+                        <p class="testimonial-author" id="testimonial-3-author">- Client, Conakry</p>
+                    </div>
+                </div>
+
+                <!-- Vidéo publicitaire -->
+                <div class="promo-video" style="margin-top: 40px;">
+                    <video controls>
+                        <source src="Vidéos/publicite.mp4" type="video/mp4">
+                        <source src="Vidéos/publicite.webm" type="video/webm">
+                        Votre navigateur ne supporte pas la lecture de vidéos.
+                    </video>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p id="footer-copyright">© 2026 Dine International Shipping. Tous droits réservés.</p>
+    </footer>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>
+

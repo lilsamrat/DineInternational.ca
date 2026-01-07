@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dine International Shipping - Administration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Css/style.css">
+</head>
+<body data-page="admin-dashboard">
+    <script>
+        // Vérifier si l'admin est connecté
+        if (localStorage.getItem('adminLoggedIn') !== 'true') {
+            window.location.href = 'admin.html';
+        }
+    </script>
+    
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="Images/logo.png" alt="Dine International Shipping Logo">
+                <span class="logo-text">Dine International Shipping - Admin</span>
+            </div>
+            <button class="logout-btn" id="logout-btn">Déconnexion</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <!-- Système d'onglets -->
+        <div class="admin-tabs">
+            <button class="admin-tab-btn active" data-tab="dates" id="tab-dates">
+                <i class="fas fa-calendar-alt"></i> <span id="admin-tab-dates-text">Gestion des dates de départ</span>
+            </button>
+            <button class="admin-tab-btn" data-tab="pricing" id="tab-pricing">
+                <i class="fas fa-dollar-sign"></i> <span id="admin-tab-pricing-text">Gestion des tarifs et prix</span>
+            </button>
+            <button class="admin-tab-btn" data-tab="clients" id="tab-clients">
+                <i class="fas fa-users"></i> <span id="admin-tab-clients-text">Gestion des comptes clients</span>
+            </button>
+            <button class="admin-tab-btn" data-tab="settings" id="tab-settings">
+                <i class="fas fa-cog"></i> <span id="admin-tab-settings-text">Paramètres</span>
+            </button>
+        </div>
+
+        <div class="success-message" id="success-message">
+            Modifications enregistrées avec succès !
+        </div>
+
+        <!-- Onglet 1: Dates de départ -->
+        <div class="admin-tab-content active" id="tab-content-dates">
+            <div class="admin-header">
+                <h2 id="admin-manage-title">Gestion des dates de départ</h2>
+            </div>
+            
+            <table class="admin-table" id="dates-table">
+                <thead>
+                    <tr>
+                        <th id="admin-city">Ville</th>
+                        <th id="admin-destination">Destination</th>
+                        <th id="admin-date">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Les lignes seront générées par JavaScript -->
+                </tbody>
+            </table>
+            
+            <button class="save-btn" id="save-dates-btn">Enregistrer les dates</button>
+        </div>
+
+        <!-- Onglet 2: Tarifs et Prix -->
+        <div class="admin-tab-content" id="tab-content-pricing">
+            <div class="admin-header">
+                <h2 id="admin-pricing-title">Gestion des tarifs et prix</h2>
+            </div>
+
+        <!-- Tarifs Conakry -->
+        <div class="pricing-section">
+            <h3>Tarifs depuis Conakry</h3>
+            <table class="admin-table" id="pricing-conakry-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Vers Montréal</th>
+                        <th>Vers New York</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Colis normal (par kg)</strong></td>
+                        <td><input type="text" class="price-input" data-city="conakry" data-dest="montreal" data-type="normal" placeholder="Prix en GNF"></td>
+                        <td><input type="text" class="price-input" data-city="conakry" data-dest="newyork" data-type="normal" placeholder="Prix en GNF"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Documents</strong></td>
+                        <td><input type="text" class="price-input" data-city="conakry" data-dest="montreal" data-type="documents" placeholder="Prix en GNF"></td>
+                        <td><input type="text" class="price-input" data-city="conakry" data-dest="newyork" data-type="documents" placeholder="Prix en GNF"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tarifs Montréal -->
+        <div class="pricing-section">
+            <h3>Tarifs depuis Montréal</h3>
+            <table class="admin-table" id="pricing-montreal-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Vers Conakry</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Colis normal (par kg)</strong></td>
+                        <td><input type="text" class="price-input" data-city="montreal" data-dest="conakry" data-type="normal" placeholder="Prix en $"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Documents</strong></td>
+                        <td><input type="text" class="price-input" data-city="montreal" data-dest="conakry" data-type="documents" placeholder="Prix en $"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tarifs New York -->
+        <div class="pricing-section">
+            <h3>Tarifs depuis New York</h3>
+            <table class="admin-table" id="pricing-newyork-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Vers Conakry</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Colis normal (par kg)</strong></td>
+                        <td><input type="text" class="price-input" data-city="newyork" data-dest="conakry" data-type="normal" placeholder="Prix en $"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Documents</strong></td>
+                        <td><input type="text" class="price-input" data-city="newyork" data-dest="conakry" data-type="documents" placeholder="Prix en $"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Prix des appareils électroniques -->
+        <div class="pricing-section">
+            <h3>Prix des appareils électroniques (en USD)</h3>
+            <table class="admin-table" id="device-pricing-table">
+                <thead>
+                    <tr>
+                        <th>Type d'appareil</th>
+                        <th>Prix (USD)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>iPhone 15/16/17</td>
+                        <td><input type="number" class="device-price-input" data-device="iphone-15-16-17" placeholder="100"></td>
+                    </tr>
+                    <tr>
+                        <td>Autre iPhone</td>
+                        <td><input type="number" class="device-price-input" data-device="iphone-other" placeholder="80"></td>
+                    </tr>
+                    <tr>
+                        <td>Samsung</td>
+                        <td><input type="number" class="device-price-input" data-device="samsung" placeholder="80"></td>
+                    </tr>
+                    <tr>
+                        <td>Android</td>
+                        <td><input type="number" class="device-price-input" data-device="android" placeholder="60"></td>
+                    </tr>
+                    <tr>
+                        <td>Ordinateur Windows</td>
+                        <td><input type="number" class="device-price-input" data-device="windows-pc" placeholder="150"></td>
+                    </tr>
+                    <tr>
+                        <td>MacBook</td>
+                        <td><input type="number" class="device-price-input" data-device="macbook" placeholder="170"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+            <button class="save-btn" id="save-prices-btn" style="margin-top: 20px;">Enregistrer tous les tarifs</button>
+        </div>
+
+        <!-- Onglet 3: Gestion des comptes clients -->
+        <div class="admin-tab-content" id="tab-content-clients">
+            <div class="admin-header">
+                <h2 id="admin-clients-title">Gestion des comptes clients</h2>
+            </div>
+
+            <div class="clients-stats" id="clients-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                <!-- Les statistiques seront chargées par JavaScript -->
+            </div>
+
+            <table class="admin-table" id="clients-table">
+                <thead>
+                    <tr>
+                        <th id="admin-client-name">Nom</th>
+                        <th id="admin-client-email">Email</th>
+                        <th id="admin-client-phone">Téléphone</th>
+                        <th id="admin-client-status">Statut</th>
+                        <th id="admin-client-date">Date d'inscription</th>
+                        <th id="admin-client-actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="clients-table-body">
+                    <!-- Les lignes seront générées par JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Onglet 4: Paramètres Admin -->
+        <div class="admin-tab-content" id="tab-content-settings">
+            <div class="admin-header">
+                <h2 id="admin-settings-title">Paramètres administrateur</h2>
+            </div>
+
+            <div style="max-width: 600px; margin: 0 auto; padding: 20px; background: var(--white); border-radius: 8px; box-shadow: var(--shadow);">
+                <h3 id="admin-credentials-title" style="margin-bottom: 20px; color: var(--primary-color);">
+                    <i class="fas fa-key"></i> <span id="admin-credentials-title-text">Modifier les identifiants de connexion</span>
+                </h3>
+                <p id="admin-credentials-description" style="margin-bottom: 20px; color: var(--text-light);">
+                    Changez votre nom d'utilisateur et votre mot de passe administrateur. Ces modifications seront effectives immédiatement.
+                </p>
+
+                <form id="admin-credentials-form">
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="admin-current-password" id="admin-current-password-label" style="display: block; margin-bottom: 8px; font-weight: 500;">
+                            Mot de passe actuel <span style="color: red;">*</span>
+                        </label>
+                        <div class="password-input-wrapper" style="position: relative;">
+                            <input type="password" id="admin-current-password" name="currentPassword" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;">
+                            <i class="fas fa-eye toggle-password" data-target="admin-current-password" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-light);"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="admin-new-username" id="admin-new-username-label" style="display: block; margin-bottom: 8px; font-weight: 500;">
+                            Nouveau nom d'utilisateur <span style="color: red;">*</span>
+                        </label>
+                        <input type="text" id="admin-new-username" name="newUsername" required minlength="3" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;">
+                        <small id="admin-username-help" style="display: block; margin-top: 5px; color: var(--text-light); font-size: 0.9em;">
+                            Minimum 3 caractères
+                        </small>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="admin-new-password" id="admin-new-password-label" style="display: block; margin-bottom: 8px; font-weight: 500;">
+                            Nouveau mot de passe <span style="color: red;">*</span>
+                        </label>
+                        <div class="password-input-wrapper" style="position: relative;">
+                            <input type="password" id="admin-new-password" name="newPassword" required minlength="6" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;">
+                            <i class="fas fa-eye toggle-password" data-target="admin-new-password" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-light);"></i>
+                        </div>
+                        <small id="admin-password-help" style="display: block; margin-top: 5px; color: var(--text-light); font-size: 0.9em;">
+                            Minimum 6 caractères
+                        </small>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="admin-confirm-password" id="admin-confirm-password-label" style="display: block; margin-bottom: 8px; font-weight: 500;">
+                            Confirmer le nouveau mot de passe <span style="color: red;">*</span>
+                        </label>
+                        <div class="password-input-wrapper" style="position: relative;">
+                            <input type="password" id="admin-confirm-password" name="confirmPassword" required minlength="6" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;">
+                            <i class="fas fa-eye toggle-password" data-target="admin-confirm-password" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-light);"></i>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="save-btn" id="save-admin-credentials-btn" style="flex: 1;">
+                            <i class="fas fa-save"></i> <span id="save-admin-credentials-btn-text">Enregistrer les modifications</span>
+                        </button>
+                    </div>
+
+                    <div class="error-message" id="admin-credentials-error-message" style="display: none; margin-top: 15px; padding: 10px; background: #fee; border: 1px solid #fcc; border-radius: 4px; color: #c33;"></div>
+                    <div class="success-message" id="admin-credentials-success-message" style="display: none; margin-top: 15px; padding: 10px; background: #efe; border: 1px solid #cfc; border-radius: 4px; color: #3c3;"></div>
+                </form>
+
+                <div style="margin-top: 30px; padding: 15px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px;">
+                    <strong style="color: #856404;">
+                        <i class="fas fa-exclamation-triangle"></i> Note de sécurité
+                    </strong>
+                    <p style="margin-top: 10px; color: #856404; font-size: 0.9em;">
+                        Après avoir modifié vos identifiants, vous devrez vous reconnecter avec le nouveau nom d'utilisateur et mot de passe. 
+                        Assurez-vous de bien mémoriser vos nouveaux identifiants.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lien retour au site (visible dans tous les onglets) -->
+        <div style="margin-top: 40px; text-align: center;">
+            <a href="apropos.html" style="color: var(--primary-color); text-decoration: none;">← Retour au site</a>
+        </div>
+        
+        <!-- Modal pour afficher les détails du client -->
+        <div id="client-details-modal" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 900px; max-height: 90vh; overflow-y: auto;">
+                <span class="modal-close" id="close-client-modal">&times;</span>
+                <h2 id="client-details-title">Détails du client</h2>
+                <div id="client-details-content">
+                    <!-- Le contenu sera généré par JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>
+
